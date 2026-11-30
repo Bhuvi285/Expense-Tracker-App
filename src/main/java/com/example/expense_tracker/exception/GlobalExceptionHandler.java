@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -26,17 +27,20 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErrorResponse> handleValidationErrors(MethodArgumentNotValidException ex) {
 
-        String message = ex.getBindingResult()
+        //extracting validation errors
+        List<String> validationErrors = ex.getBindingResult()
                 .getFieldErrors()
                 .stream()
-                .map(error -> error.getDefaultMessage())
-                .findFirst()
-                .orElse("Invalid request data");
+                .map(error -> error.getField() + ":"+ error.getDefaultMessage())
+                .toList();
 
+        //Catching the errors and returning using error_response
         ErrorResponse errorResponse = new ErrorResponse(
                 LocalDateTime.now(),
                 HttpStatus.BAD_REQUEST.value(),
-                HttpStatus.BAD_REQUEST.getReasonPhrase(), message
+                HttpStatus.BAD_REQUEST.getReasonPhrase(),
+                "Validation failed" ,
+                validationErrors
         );
 
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
