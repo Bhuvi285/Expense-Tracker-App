@@ -2,6 +2,7 @@ package com.example.expense_tracker.controller;
 
 import com.example.expense_tracker.dto.ExpenseDTO;
 import com.example.expense_tracker.service.ExpenseService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -35,7 +36,7 @@ public class ExpenseController {
 
     //3. Create an Expense
     @PostMapping
-    public ResponseEntity<ExpenseDTO> createExpense(@RequestBody ExpenseDTO expenseDTO){
+    public ResponseEntity<ExpenseDTO> createExpense( @Valid @RequestBody ExpenseDTO expenseDTO){
 
         ExpenseDTO savedExpense = expenseService.createExpense(expenseDTO);
 
@@ -44,14 +45,14 @@ public class ExpenseController {
     }
 
     //4. Update Expense
-    @PutMapping("{/id}")
-    public ResponseEntity<ExpenseDTO> updateExpense(@PathVariable Long id , @RequestBody ExpenseDTO expenseDTO){
+    @PutMapping("/{id}")
+    public ResponseEntity<ExpenseDTO> updateExpense(@PathVariable Long id , @Valid  @RequestBody ExpenseDTO expenseDTO){
         ExpenseDTO updateExpense = expenseService.updateExpense(id , expenseDTO);
         return ResponseEntity.ok(updateExpense);
     }
 
     //5. Delete Expense
-    @DeleteMapping("{/id}")
+    @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteExpense(@PathVariable Long id){
         expenseService.deleteExpense(id);
         return ResponseEntity.noContent().build();

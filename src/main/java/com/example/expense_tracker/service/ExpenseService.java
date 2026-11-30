@@ -1,5 +1,6 @@
 package com.example.expense_tracker.service;
 
+import com.example.expense_tracker.exception.ResourceNotFoundException;
 import com.example.expense_tracker.dto.ExpenseDTO;
 import com.example.expense_tracker.entity.Expense;
 import com.example.expense_tracker.repository.ExpenseRepository;
@@ -37,7 +38,7 @@ public class ExpenseService {
 
         Expense expense = expenseRepository.findById(id)
                 .orElseThrow(() ->
-                        new IllegalArgumentException("Expense not found with ID:"+ id));
+                        new ResourceNotFoundException("Expense not found with ID:"+ id));
 
         return mapToDTO(expense);
     }
@@ -56,7 +57,7 @@ public class ExpenseService {
 
         Expense existingExpense = expenseRepository.findById(id)
                 .orElseThrow(() ->
-                        new IllegalArgumentException("Expense not found with ID:"+id));
+                        new ResourceNotFoundException("Expense not found with ID:"+id));
 
         existingExpense.setTitle(expenseDTO.getTitle());
         existingExpense.setAmount(expenseDTO.getAmount());
@@ -72,7 +73,7 @@ public class ExpenseService {
 
         Expense expense = expenseRepository.findById(id)
                 .orElseThrow(() ->
-                        new IllegalArgumentException("Expense not found with ID:"+id));
+                        new ResourceNotFoundException("Expense not found with ID:"+id));
 
         expenseRepository.delete(expense);
     }
